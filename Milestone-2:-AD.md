@@ -1,0 +1,8 @@
+# Milestone 2: AD Setup
+
+With my new ESXi machine up and running, it was time to setup an Active Directory Server. I created a new virtual machine on ESXi called "server19-gui" and attached a windows server installer. I would recommend giving the machine 2 cpus and 4 GB of RAM, as well as 2 40 GB hard disks - AD is not actually that resource intensive and therefore we can get away with creating an underpowered VM.
+
+### Sysprepping Server
+Continuing the trend with my last two machines, I set out to create an easily deployable snapshot - a sort of "baseline" if you will. There is a very clean and efficient way to do this via a tool called "Sysprep". However, it takes a bit of work to set it up. First things first, when we install windows server (Desktop Experience - so we can use the GUI) we need to bypass giving the administrator a password - use the shortcut `CTRL+SHIFT+F3` to go into "audit" mode. This will allow us to setup some things on our server before we Sysprep it. I made sure to download all the latest updates for windows server, set the correct timezone (EST) and created a new Administrator called "deployer". This "deployer" will be used by Sysprep - it needs to have a password that does not expire. This can be accomplished by the "New-LocalUser" and "Add-LocalGroupMember" commands in Powershell. Next, we need to download an SSH service so we can remote manage this system. Use "Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0" If this works, you should be able to use the command "Start-Service sshd". If this command fails, it probably means you got the name of the install wrong. We have more SSH setup to preform before we Sysprep, so bear with me.
+
+###
