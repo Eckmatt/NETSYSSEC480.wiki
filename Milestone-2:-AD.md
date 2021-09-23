@@ -21,6 +21,7 @@ In order to set up DNS, we need to run a series of commands that creates a new z
 * `Add-DnsServerPrimaryZone -NetworkID 10.0.17.0/24 -ZoneFile "10.0.17.in-addr.arpa.dns"`
 * `Add-DnsServerForwarder -IpAddress 8.8.8.8 -PassThru`
 * `Add-DnsServerResourceRecordA -Name "vcenter" -ZoneName "eckhardt.local" -AllowUpdateAny -IPv4Address "10.0.17.3" -CreatePtr`
+Perform the final command an additional time for each of the devices you want to record in DNS. (For this lab, that would be dc1, ubuntu, and vyos) Be sure to update the network settings in ubuntu to look for DNS at dc1.
 
 ### DHCP Config
 Once DNS is set up, next on the list is DHCP. Luckily, setting up DHCP is as easy as running another series of commands via Powershell.
@@ -28,7 +29,7 @@ Once DNS is set up, next on the list is DHCP. Luckily, setting up DHCP is as eas
 * `Install-WindowsFeature DHCP -IncludeManagementTools`
 * `netsh dhcp add securitygroups`
 * `Restart-service dhcpserver`
-* `Add-DHCPServerv4Scope -Name "Main Scope" -StartRange 10.0.17.100 -EndRange 10.0.17.150 -SubnetMask 255.255.255.0 -State Active`
+* `Add-DHCPServerv4Scope -Name "Main Scope" -StartRange 10.0.17.101 -EndRange 10.0.17.150 -SubnetMask 255.255.255.0 -State Active`
 * `Set-DhcpServerv4Scope -ScopeId 10.0.17.0 -LeaseDuration 1.00:00:00`
 * `Set-DHCPServerv4OptionValue -ScopeId 10.0.17.0 -DnsDomain eckhardt.local -DnsServer 10.0.17.4 -Router 10.0.17.2`
 * `Add-DhcpServerInDC -DnsName eckhardt.local -IPAddress 10.0.17.4`
@@ -43,3 +44,5 @@ After setting up Active Directory, DNS and DHCP, we need to install Remmina to r
 
 Once all this is done, you can run remmina and access your dc by giving the correct address, username/password, and domain information.
 
+### Reflection
+This lab was a doozy, especially after I completed it all in one day (9/22). I spent that day doing Milestone 3 as well, if memory serves me right, it took about 6 or so hours to do this lab, with taking regular breaks to eat and perform other tasks throughout the day. I would say the most challenging thing about this was configuring DNS. I had initially configured DNS incorrectly and it lead to a lot of headaches, including me missing PTR records and trying to make A records before I had even created a zone. I ended up going into the windows server gui to delete the records and start over.
