@@ -14,4 +14,17 @@ You're going to want to perform these commands. Make sure it matches to the lett
 After this, you'll probably want to restart the machine. Close the Sysprep tool that starts on startup. Open the command line, move to the c:\ directory, and enter `dir`. Then, use Sysprep by entering `C:\Windows\System32\Sysprep\sysprep.exe /oobe /generalize /unattend:c:\unattend.xml`. Now, let your computer work, it should shutdown automatically. After that, disconnect your CDROM drive from the VM. Create your snapshot, and you have successfully sysprepped the machine!
 
 ### AD Setup
-Now, log in and setup your local administrator password. Change your network segment to "480WAN" and go into the network adapter settings and set a static IP of 10.0.17.4/24, and point your default gateway and DNS to 10.0.17.2. Best to change your hostname now to "dc1" and restart the computer. Devon has asked us to perform these setup tasks remotely, so we're going to be using powershell to set up our domain. First, we need to add the AD feature. Use [this guide](https://malwaremily.medium.com/install-ad-ds-dns-and-dhcp-using-powershell-on-windows-server-2016-ac331e5988a7) to complete the rest of the AD setup.
+Now, log in and setup your local administrator password. Change your network segment to "480WAN" and go into the network adapter settings and set a static IP of 10.0.17.4/24, and point your default gateway and DNS to 10.0.17.2. Best to change your hostname now to "dc1" and restart the computer. Devon has asked us to perform these setup tasks remotely, so we're going to be using powershell to set up our domain. First, we need to add the AD feature. Use `Add-WindowsFeature AD-Domain-Services` to install AD tools. Once thats created, you need to create a new forest using `Install-ADDSForest -DomainName yourname.local -InstallDNS`. This will create a new domain as well as install DNS services on your DC. To check this was created correctly, run `Get-DnsServerZone -ComputerName yourDC`.
+
+### DNS Config
+In order to set up DNS, we need to run a series of commands that creates a new zone, as well as records for each of our machines. To setup our zone, we need to run the following commands:
+* `Add-DnsServerPrimaryZone -NetworkID 10.0.17.0/24 -ZoneFile "10.0.17.in-addr.arpa.dns"`
+* `Add-DnsServerForwarder -IpAddress 8.8.8.8 -PassThru`
+* `Add-DnsServerResourceRecordA -Name "vcenter" -ZoneName "eckhardt.local" -AllowUpdateAny -IPv4Address "10.0.17.3" -CreatePtr`
+
+
+### Install Remmina
+After setting up Active Directory, we need to install Remmina to remote desktop into our AD server. In order to install Remmina on xubuntu, first add the repository using 
+* `sudo apt-add-repository ppa:remmina-ppa-team/remmina-next`
+* `sudo apt update`
+* `sudo apt install remmina remmina-plugin-rdp remmina-plugin-secret`
