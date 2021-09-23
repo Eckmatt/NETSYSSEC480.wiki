@@ -10,3 +10,6 @@ Stage two of the installer is the setup. For time sync, we decided to go with us
 
 ###
 Let the VCSA installer work, and after its all done, it should open up the web client automatically. Log in to vcenter using the administrator credentials you gave the installer. Then, right click your domain and create a new datacenter, named *yourname.local*. Then, right click this datacenter and select "Add Host". Add your ESXi host to this Vsphere, and give it your ESXi credentials. Using default settings is fine.
+
+### Reflection
+This lab was a lot shorter than the last Milestone, it only took me about 2 hours on 9/22 after I had completed Milestone 2. I also appreciated that this lab was pretty plug and play - my previous work with Vsphere left me prepared enough to feel like I knew what I was doing, which I think is why I ended spending the majority of the time waiting for the installer to run. All-in-all, a nice smooth lab, I've had a lot of trouble with Vsphere in the past, so I appreciate it cooperating with me this time.
