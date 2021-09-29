@@ -17,4 +17,17 @@ Configuring the CentOS installer is fairly straight-forward - we make sure that 
 
 
 ### Part 4: Pwsh and PowerCLI
-Next we're going to do some setup on ubuntu. Install Powershell(or pwsh, in linux terms) using the command `sudo snap install powershell --classic`. Then use command `pwsh` to enter Powershell.
+Next we're going to do some setup on ubuntu. Install Powershell(or pwsh, in linux terms) using the command `sudo snap install powershell --classic`. Then use command `pwsh` to enter Powershell. Then in Powershell, use `Install-Module VMware.PowerCLI -Scope CurrentUser` to download PowerCLI. Once that's done, use `Get-Module VMware.PowerCLI -ListAvailable` to make sure it was installed correctly. Then, we're going to connect to our VCSA without the use of a certificate using `Set-PowerCLIConfiguration -InvalidCertificateAction Ignore`, then `Connect-VIServer -Server vcenter.yourname.local`, then, you should be able to log in using your credentials for Vsphere. Now, you have successfully logged in to Vsphere! You can use `Get-VM` to show all of your VMs. After you do this, go back to Vsphere GUI and create a new VMs and Templates Folder under your datacenter (right click the datacenter, select "New Folder", then "New VMs and Templates Folder") and call it "BASE VMS". Move your powered off CentOS machine into the folder. Next we have a long command, so you might want to copy the following commands.
+* `$base_vm = Get-VM -Name CentOS`
+* `$snapshot = Get-Snapshot -VM $base_vm -Name "CentOS Base"`
+* `$vmhost = Get-VMHost -Name "192.168.xx.xx"
+* `$dstore = Get-DataStore datastore1`
+* `$newvm = New-VM -Name "fog" -VM $base_vm -LinkedClone -ReferenceSnapshot $snapshot -VMHost $vmhost -Datastore $dstore`
+Now you should have a new machine named fog on the VM Network. To change it to your personal network, enter `$newvm | Get-NetworkAdapter | Set-NetworkAdapter -NetworkName 480-WAN -Confirm:$false`, then, use `$newvm | Start-VM` to turn the machine on.
+
+
+### Reflection
+
+
+
+
