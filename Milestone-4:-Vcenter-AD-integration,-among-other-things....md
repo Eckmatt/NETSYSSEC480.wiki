@@ -27,7 +27,7 @@ Now you should have a new machine named fog on the VM Network. To change it to y
 
 
 ### Reflection
-
+I have a habit of completing these milestones all in a day, but they mesh very well into my schedule if I do them that way I find. I completed this assignment on 9/29, and it was pretty doable, taking me only a handful of hours over the course of the day. It was a lot of keyboard work, and my hands are a little tired now. I really like PowerCLI - I've used it and Powershell in the past, and I can't wait to see all the cool stuff we're gonna use it for down the road.
 
 
 
