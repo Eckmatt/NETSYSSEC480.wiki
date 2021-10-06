@@ -42,3 +42,29 @@ Now that fog has been successfully installed, we need to update DHCP with the tw
 
 Now, on your xubuntu machine, we need to run some PowerCLI commands.
 
+* `$vserver="vcenter.eckhardt.local"`
+* `Connect-VIServer($vserver)`
+* `$vm=Get-VM -Name xubuntu-wan`
+* `$snapshot = Get-Snapshot -VM $vm -Name "Base-xubuntu"`
+* `$vmhost = Get-VMHost -Name "192.168.x.xx"`
+* `$dstore = Get-DataStore datastore1`
+* `$linkedname = "{0}.linked" -f $vm.name`
+* `$linkedvm = New-VM -Name $linkedname -VM $vm -LinkedClone -ReferenceSnapshot $snapshot -VMHost $vmhost -Datastore $dstore`
+* `$newvm = New-VM -Name "xubuntu-20.04-base" -VM $linkedvm -VMHost $vmhost -Datastore $dstore `
+* `$newvm | new-snapshot -Name "Base"`
+* `$linkedvm | Remove-VM`
+* `Move-VM -VM $newvm -Destination "BASE-VMS"`
+
+
+Next, we will need to perform the same tasks for the Vyos and Windows Server VMs. This can be accomplished very simply by performing the same tasks and swapping out the values of the "$vm" variable and the "$snapshot" variable. I have created powershell scripts for both of these VMs, which you can find [here](https://github.com/Eckmatt/NETSYSSEC480/tree/main/clone-scripts). Now, to create a capture target for fog, we need to create a new linked clone called "capture-target". I've included the commands below - its the same commands used to make the fog machine in the last Milestone.
+
+* `$base_vm = Get-VM -Name "xubuntu-20.04-base"`
+* `$snapshot = Get-Snapshot -VM $base_vm -Name "Base"`
+* `$capture_target = New-VM -Name "xubuntu-capture-target" -VM $base_vm  -LinkedClone -ReferenceSnapshot $snapshot -VMHost $vmhost -Datastore $dstore`
+
+Once this is completed, go to the web GUI for your fog machine. For username, enter "fog" and enter the password you created. We need to set up an environment that will allow us to capture an image. On the FOG dashboard, go to the top and select the icon for "Images". Select "Create New Image", and fill out the information for the xubuntu machine. Your entries should look like this when you're done:
+![newimage]()
+
+Now that this is completed, turn the network
+
+
