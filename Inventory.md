@@ -7,3 +7,4 @@
 | xubuntu-wan | 480-WAN | 192.168.3.52 | Milestone 1 |
 | dc1 | 480-WAN | 10.0.17.4 | Milestone 2 |
 | vcenter | 480-WAN | 10.0.17.3 | Milestone 3 |
+| fog | 480-WAN | 10.0.17.5 | Milestone 3 |
