@@ -22,7 +22,11 @@ For this part, we need to deploy several CentOS machines via 480-utils and then 
 
 * `show dhcp server leases`
 
-After your 3 new CentOS machines are correctly brought online, run Devon's ansible playbook to configure the new machines. It should run through successfully with no failures. After this, you can use getIP on the three centOS boxes again to see if it worked. If they have new IP address, the playbook worked successfully.
+After your 3 new CentOS machines are correctly brought online, run Devon's ansible playbook to configure the new machines using the following:
+
+* `ansible-playbook -i <path-to-inventory-file> --ask-pass <path-to-playbook-file> -K
+
+It should run through successfully with no failures. After this, you can use getIP on the three centOS boxes again to see if it worked. If they have new IP address, the playbook worked successfully.
 
 
 ### Part 3: Ansibilizing Ubuntu 1-2
@@ -35,4 +39,12 @@ After this was done, the script tells you to remove the repository and shutdown:
 * `rm -r 480share`
 * `shutdown -h`
 
-The machine should shut down after a minute or so. Once this is completed, make a snapshot of the machine's current state and label it base. Once the base has been established, use the cloner script to make 2 linked clones of the ubuntu base. Once your linked clones are up, we need to set up the ansible playbook.
+The machine should shut down after a minute or so. Once this is completed, make a snapshot of the machine's current state and label it base. Once the base has been established, use the cloner script to make 2 linked clones of the ubuntu base. Once your linked clones are up, we need to set up the ansible playbook. This involves a couple changes to the centos-playbook, to edit it to our ubuntu specifications. In the /etc/netplan directory in ubuntu, there is a .yaml file which dictates important network information. This .yaml needs to be updated to our specifications. I have the working version of this yaml as a jinja template in my repository. Copy your centos playbook into a new playbook file called "ubuntu-playbook.yml". In the section "push over the networking script". Change the source filepath to your jinja template, and your destination path to /etc/netplan/whatevernetworking.yaml. Now, we just need to update the inventory file, changing the nomenclature from centos to ubuntu (ps, do this at the top of the playbook as well). Also change the value of ansible_user to a user in the ubuntu machine. Now, test the script by running it using:
+
+* `ansible-playbook -i <path-to-inventory-file> --ask-pass <path-to-playbook-file> -K`
+
+The playbook should run through without any problems. Now, wait for a bit, and check back in your vCenter or use `ip addr` to look at the ubuntu machines. They should have the IP address that you applied in your inventory.
+
+
+### Reflection:
+This lab was pretty cool. I had a hard time wrapping my head around the ansible stuff, but after really working it out, I think I sort of understand some of it. I look forward to using it more going forward, it seems really useful.
