@@ -24,7 +24,7 @@ For this part, we need to deploy several CentOS machines via 480-utils and then 
 
 After your 3 new CentOS machines are correctly brought online, run Devon's ansible playbook to configure the new machines using the following:
 
-* `ansible-playbook -i <path-to-inventory-file> --ask-pass <path-to-playbook-file> -K
+* `ansible-playbook -i <path-to-inventory-file> --ask-pass <path-to-playbook-file> -K`
 
 It should run through successfully with no failures. After this, you can use getIP on the three centOS boxes again to see if it worked. If they have new IP address, the playbook worked successfully.
 
