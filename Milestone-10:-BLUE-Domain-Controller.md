@@ -16,6 +16,7 @@ Once this is performed, first, make sure your box is set to the foster network (
 * Set Update settings to Manual
 * Download and install all available updates
 
-Once the computer has finished installing updates, be sure to go back and make sure that it has totally installed all updates by going back into sconfig and selecting download and install updates again. Once this reveals no more updates to install, you can wget the unattend.xml file from Devin's 480share. The URL is **http://raw.githubusercontent.com/gmcyber/480share/master.unattend.xml**. Grab this unattend file and sysprep the box by navigating to the root of the c:\ drive and use `C:\Windows\System32\Sysprep\sysprep.exe /oobe /generalize /unattend:c:\unattend.xml`. Once this is done, the box should shut down. Create a base snapshot and, you're ready to clone the machine and get on with the next section
+Once the computer has finished installing updates, be sure to go back and make sure that it has totally installed all updates by going back into sconfig and selecting download and install updates again. Once this reveals no more updates to install, you can wget the unattend.xml file from Devin's 480share. The URL is **http://raw.githubusercontent.com/gmcyber/480share/master.unattend.xml**. Grab this unattend file and sysprep the box by navigating to the root of the c:\ drive and use `C:\Windows\System32\Sysprep\sysprep.exe /oobe /generalize /unattend:c:\unattend.xml`. Once this is done, the box should shut down. Create a base snapshot and, you're ready to clone the machine and get on with the next section.
 
 ### Part 2: Ansible on Windows
+After you deploy the new dc-bluex by cloning the core server, we need to configure the firewall to give the new box a specific IP address.
