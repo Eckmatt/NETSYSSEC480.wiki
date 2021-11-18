@@ -8,7 +8,9 @@ The steps to Sysprep the windows core is more or less identical to the steps we 
 * `Start-Service sshd`
 * `Set-Service -Name sshd -StartupType Automatic`
 * `Set-ItemProperty "HKLM:\Software\Microsoft\Powershell\1\ShellIds" -Name ConsolePrompting -Value $true`
-* `New-ItemProperty -Path HKLM:\Software\OpenSSH -Name DefaultShell -Value "C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe" -PropertyType String -Force`
+* `New-ItemProperty -Path HKLM:\Software\OpenSSH -Name DefaultShell -Value 
+
+"C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe" -PropertyType String -Force`
 Once this is performed, first, make sure your box is set to the foster network (the outside network), and then exit out of powershell and run `WMIC USERACCOUNT WHERE Name='deployer' SET PasswordExpires=FALSE`. Next, use `sconfig` to:
 
 * Update date and time to EST
