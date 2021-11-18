@@ -7,7 +7,7 @@ For this Milestone, we will be configuring a domain controller for our BlueX-loc
 The steps to Sysprep the windows core is more or less identical to the steps we used to sysprep the main AD server during Milestone 2. Use `New-LocalUser` and `Add-LocalGroupMember` to set up deployer and add it as a local admin. Install SSH to the box using `Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0` and set up the service to work on startup using the following commands:
 * `Start-Service sshd`
 * `Set-Service -Name sshd -StartupType Automatic`
-* `Set-ItemProperty "HKLM:\Software\Microsoft\Powershell\1\ShellIds" -Name ConsolePrompting -Value $true
+* `Set-ItemProperty "HKLM:\Software\Microsoft\Powershell\1\ShellIds" -Name ConsolePrompting -Value $true`
 * `New-ItemProperty -Path HKLM:\Software\OpenSSH -Name DefaultShell -Value "C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe" -PropertyType String -Force`
 Once this is performed, first, make sure your box is set to the foster network (the outside network), and then exit out of powershell and run `WMIC USERACCOUNT WHERE Name='deployer' SET PasswordExpires=FALSE`. Next, use `sconfig` to:
 
