@@ -1,1 +1,8 @@
-# Domain Provisioning
+# Milestone 11: Domain Provisioning
+
+### Part 1: fs01
+The first part of this milestone is creating and provisioning a new Windows file server called fs01. In order to do this, I created a new clone of my Server2019-core-base image using the cloner function created in Milestone 8(?) and called it fs01. I then used the vyos-utils ansible playbook to give fs01 a static dhcp map the same way as I did in Milestone 10. After this, we should be able to boot fs01 and ssh into it with deployer. Once that's complete, we need to leverage the windows-networking ansible playbook created in Milestone 10 to configure the networking for fs01. While no changes were made to the playbook, changes were made to the inventory file to accommodate the new windows boxes we will be creating in this milestone. fs01, as well as wks1 and wks2 were added to the inventory file, as well as domain OU paths, which will serve useful later. For now, run the playbook with the updated inventory file and be sure to limit the playbook to run against fs01. This can be done by placing the `--limit <host_address>` after calling the playbook. 
+
+Once that's completed the next step is to create a new playbook to join fs01 into the BlueX domain. This can be accomplished using the `win_domain_membership` and `win_dns_client` modules for ansible. Use the `win_dns_client` to set a network adapter (Ethernet0) to search for DNS from a provided IPv4 address. The `win_domain_membership` module requires a domain name, hostname of the machine you wish to join to the domain, and Domain Admin username and password. We have to register this as `domain_state` so we can then tell the machine to reboot. Once this is done, fs01 will be fully joined to the BlueX domain.
+
+### Part 2: Windows Workstations
