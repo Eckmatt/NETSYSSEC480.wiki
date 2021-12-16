@@ -10,3 +10,8 @@ After fs01, we need to set up 2 windows work stations. I cloned a Windows 10 Bas
 
 
 ### Part 3: Install Software
+For this item, we require a set of .msi windows software installers, 3 specifically. For this assignment, I chose Firefox, PuttY, and Google Chrome. I was originally planning on using Google Chrome instead of Firefox, but the website was being annoying and insisted I downloaded a Linux Installer, because I was using my xubuntu-wan box to run ansible. For this playbook, which I called windows-software.yml, we need to use `win_file` to create a new directory to store these installers, then copy them over using `win_copy`. Once that is complete, we then use the `win_package` module to run the executable and install the software. 
+
+
+### Part 4: Reflection
+This assignment was really cool, and I really like that I know have these scripts that can basically deploy an entire domain as well as all of the domain workstations and servers by themselves. It really feels like the culmination of the last 3 years of my classes. This lab didn't take me too long to complete either, just a chunk of time over the past 2 days. Thanks for all your help Devin!
